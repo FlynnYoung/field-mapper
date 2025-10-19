@@ -1,0 +1,45 @@
+{
+    "name": "flynn/field-mapper",
+    "description": "HTTP请求字段转换工具，用于隐藏数据库真实字段名，支持Laravel和ThinkPHP框架",
+    "type": "library",
+    "version": "1.0.2",
+    "require": {
+        "php": ">=7.4.0"
+    },
+    "suggest": {
+        "ext-redis": "Required for Redis cache support"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^8.0 || ^9.0",
+        "topthink/framework": "^8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Flynn\\FieldMapper\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Flynn\\FieldMapper\\Tests\\": "tests/",
+            "Flynn\\FieldMapper\\ThinkPHP\\Tests\\": "tests/thinkphp/"
+        }
+    },
+    "extra": {
+        "think": {
+            "services": [
+                "Flynn\\FieldMapper\\ThinkPHP\\FieldMapperService"
+            ],
+            "config": {
+                "field_mapper": "src/ThinkPHP/config/field_mapper.php"
+            }
+        }
+    },
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Flynn",
+            "email": "flynn@example.com"
+        }
+    ],
+    "minimum-stability": "stable"
+}
